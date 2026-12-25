@@ -1,4 +1,4 @@
-name: Build web preview
+name: Build Android app
 
 on:
   push:
@@ -9,22 +9,6 @@ permissions:
   contents: read
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          flutter-version: 3.50.4
-      - run: flutter pub get
-      - run: flutter analyze
-      - run: flutter build web --release --no-web-resources-cdn
-      - uses: actions/upload-artifact@v4
-        with:
-          name: smriti-web
-          path: build/web
-
   android:
     permissions:
       contents: write
@@ -35,10 +19,12 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+          cache: gradle
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
           flutter-version: 3.50.4
+          cache: true
       # The same signing key each time, so a new APK installs over the old one
       - id: key
         uses: actions/cache@v4
@@ -50,7 +36,7 @@ jobs:
           mkdir -p ~/.android
           keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
       - run: flutter pub get
-      - run: flutter build apk --release
+      - run: flutter build apk --release --target-platform android-arm64,android-x64
       - uses: actions/upload-artifact@v4
         with:
           name: smriti-android
