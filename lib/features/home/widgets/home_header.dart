@@ -18,7 +18,7 @@ class HomeHeader extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Good evening, Danny', style: AppText.heading(20)),
+              Text('Good evening, Dinesh', style: AppText.heading(20)),
               Text(message, style: AppText.body(color: AppColors.softText)),
             ],
           ),
