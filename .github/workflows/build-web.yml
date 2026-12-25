@@ -26,6 +26,8 @@ jobs:
           path: build/web
 
   android:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -53,3 +55,15 @@ jobs:
         with:
           name: smriti-android
           path: build/app/outputs/flutter-apk/app-release.apk
+      # A one-commit branch holding just the latest APK, so it can be fetched with git
+      - name: Save the APK to the apk branch
+        run: |
+          mkdir apk-branch
+          cp build/app/outputs/flutter-apk/app-release.apk apk-branch/
+          cd apk-branch
+          git init -q -b apk
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add app-release.apk
+          git commit -q -m "APK built from ${GITHUB_SHA}"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" apk
