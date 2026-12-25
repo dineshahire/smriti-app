@@ -13,10 +13,10 @@ class SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.only(bottom: 12),
       child: Row(
         children: [
-          Expanded(child: Text(title, style: AppText.heading(24))),
+          Expanded(child: Text(title, style: AppText.heading(22))),
           if (seeAll)
             TextButton(
               style: TextButton.styleFrom(

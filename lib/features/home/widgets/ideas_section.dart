@@ -34,8 +34,8 @@ class IdeasSection extends StatelessWidget {
                   SizedBox(
                     width: 203,
                     child: AppCard(
-                      radius: 14,
-                      padding: const EdgeInsets.fromLTRB(8, 6, 8, 14),
+                      radius: 22,
+                      padding: const EdgeInsets.fromLTRB(14, 12, 14, 18),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [

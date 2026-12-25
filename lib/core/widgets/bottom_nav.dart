@@ -21,10 +21,19 @@ class BottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0x00FAF6F0), AppColors.cream],
+          stops: [0, 0.7],
+        ),
+      ),
+      child: SafeArea(
       top: false,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(24, 0, 23, 14),
+        padding: const EdgeInsets.fromLTRB(20, 24, 20, 12),
         child: Row(
           children: [
             Expanded(
@@ -75,6 +84,7 @@ class BottomNav extends StatelessWidget {
             ),
           ],
         ),
+      ),
       ),
     );
   }

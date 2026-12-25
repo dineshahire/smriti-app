@@ -1,85 +1,109 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_shadows.dart';
 import '../../../core/theme/app_text.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/coming_soon.dart';
 import '../../../core/widgets/primary_button.dart';
 
+/// The one thing to do today: a large photo with the visit on top of it.
 class TodayVisitCard extends StatelessWidget {
   const TodayVisitCard({super.key});
 
   @override
   Widget build(BuildContext context) {
     return AppCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      radius: 30,
+      shadows: AppShadows.raised,
+      child: Stack(
         children: [
-          // The cut-out image and its label scale together.
-          FittedBox(
-            child: SizedBox(
-              width: 398,
-              height: 150,
-              child: Stack(
+          Positioned.fill(
+            child: Image.asset(
+              'assets/images/kitchen_photo.png',
+              fit: BoxFit.cover,
+              filterQuality: FilterQuality.high,
+              semanticLabel: 'The old kitchen in Malad',
+            ),
+          ),
+          // Darkens the lower part so white text stays easy to read
+          const Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Color(0x00000000),
+                    Color(0x8015221B),
+                    Color(0xF215221B),
+                  ],
+                  stops: [0.2, 0.55, 1],
+                ),
+              ),
+            ),
+          ),
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 340),
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Image.asset(
-                    'assets/images/kitchen_hero.png',
-                    width: 398,
-                    height: 150,
-                    semanticLabel: 'The old kitchen in Malad',
+                  const Align(
+                    alignment: Alignment.centerLeft,
+                    child: _Label(),
                   ),
-                  Positioned(
-                    left: 16,
-                    top: 16,
-                    child: Container(
-                      width: 135,
-                      height: 36,
-                      alignment: Alignment.center,
-                      decoration: const ShapeDecoration(
-                        color: AppColors.cream,
-                        shape: StadiumBorder(),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const CircleAvatar(
-                            radius: 3,
-                            backgroundColor: AppColors.terracotta,
-                          ),
-                          const SizedBox(width: 6),
-                          Text(
-                            'TODAY’S VISIT',
-                            style: AppText.body(
-                              size: 14,
-                              weight: FontWeight.w500,
-                              color: AppColors.forest,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                  const SizedBox(height: 120),
+                  Text(
+                    'Old Kitchen, Malad',
+                    style: AppText.heading(26, color: AppColors.white),
+                  ),
+                  Text(
+                    '6:30 PM with Mom',
+                    style: AppText.body(color: AppColors.mist),
+                  ),
+                  const SizedBox(height: 16),
+                  PrimaryButton(
+                    label: 'Start session',
+                    icon: Icons.play_arrow_rounded,
+                    onPressed: () => showComingSoon(context, 'The session'),
                   ),
                 ],
               ),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text('Old Kitchen, Malad', style: AppText.heading(18)),
-                Text(
-                  '6:30 PM with Mom',
-                  style: AppText.body(color: AppColors.softText),
-                ),
-                const SizedBox(height: 16),
-                PrimaryButton(
-                  label: 'Start session',
-                  icon: Icons.play_arrow_rounded,
-                  onPressed: () => showComingSoon(context, 'The session'),
-                ),
-              ],
+        ],
+      ),
+    );
+  }
+}
+
+class _Label extends StatelessWidget {
+  const _Label();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      decoration: const ShapeDecoration(
+        color: Color(0xF2FAF6F0),
+        shape: StadiumBorder(),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const CircleAvatar(
+            radius: 4,
+            backgroundColor: AppColors.terracotta,
+          ),
+          const SizedBox(width: 8),
+          Text(
+            'Today’s visit',
+            style: AppText.body(
+              size: 14,
+              weight: FontWeight.w600,
+              color: AppColors.forest,
             ),
           ),
         ],

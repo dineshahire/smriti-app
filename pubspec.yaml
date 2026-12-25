@@ -38,6 +38,7 @@ dependencies:
   go_router: ^18.2.1
   google_fonts: ^9.0.0
   lucide_icons_flutter: ^4.0.5
+  flutter_animate: ^4.5.2
 
 # Newer versions add a native build step that this web preview does not need.
 dependency_overrides:

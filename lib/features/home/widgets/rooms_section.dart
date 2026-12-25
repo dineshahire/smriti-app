@@ -42,26 +42,25 @@ class _RoomCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppCard(
-      bordered: false,
-      radius: 14,
+      radius: 24,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Image.asset(
             room.image,
-            height: 89,
+            height: 128,
             fit: BoxFit.cover,
             excludeFromSemantics: true,
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(8, 8, 8, 6),
+            padding: const EdgeInsets.fromLTRB(14, 12, 10, 14),
             child: Row(
               children: [
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(room.name, style: AppText.heading(18)),
+                      Text(room.name, style: AppText.heading(17)),
                       Text(
                         '${room.memoryCount} memories',
                         style: AppText.body(

@@ -15,7 +15,7 @@ class MockHomeRepository implements HomeRepository {
   @override
   HomeData populated() => const HomeData(
     rooms: [
-      MemoryRoom('Old Kitchen, Malad', 12, 'assets/images/garden.png'),
+      MemoryRoom('Old Kitchen, Malad', 12, 'assets/images/kitchen_photo.png'),
       MemoryRoom("Grandma's Garden", 7, 'assets/images/garden.png'),
     ],
     familyMemories: [

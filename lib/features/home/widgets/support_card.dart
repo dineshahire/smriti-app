@@ -13,8 +13,8 @@ class SupportCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppCard(
       color: AppColors.mist,
-      bordered: false,
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 10),
+      shadows: const [],
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

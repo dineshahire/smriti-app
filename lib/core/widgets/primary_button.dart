@@ -22,16 +22,19 @@ class PrimaryButton extends StatelessWidget {
       style: FilledButton.styleFrom(
         backgroundColor: AppColors.sage,
         foregroundColor: AppColors.white,
-        minimumSize: const Size.fromHeight(56),
+        minimumSize: const Size.fromHeight(58),
         shape: const StadiumBorder(),
+        elevation: 6,
+        shadowColor: AppColors.forest,
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          if (icon != null) ...[Icon(icon, size: 24), const SizedBox(width: 8)],
+          if (icon != null) ...[Icon(icon, size: 26), const SizedBox(width: 8)],
           Text(
             label,
             style: AppText.body(
+              size: 17,
               weight: FontWeight.w600,
               color: AppColors.white,
             ),
