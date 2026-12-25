@@ -20,7 +20,7 @@ class PrimaryButton extends StatelessWidget {
     return FilledButton(
       onPressed: onPressed,
       style: FilledButton.styleFrom(
-        backgroundColor: AppColors.forest,
+        backgroundColor: AppColors.sage,
         foregroundColor: AppColors.white,
         minimumSize: const Size.fromHeight(56),
         shape: const StadiumBorder(),
