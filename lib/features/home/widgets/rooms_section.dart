@@ -1,9 +1,11 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text.dart';
 import '../../../core/widgets/app_card.dart';
-import '../../../core/widgets/coming_soon.dart';
+import '../../../core/widgets/room_image.dart';
+import '../../session/prepare_session_screen.dart';
 import '../../../data/models/home_data.dart';
 import 'section_header.dart';
 
@@ -17,14 +19,15 @@ class RoomsSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SectionHeader('Your Memory Rooms', seeAll: true),
+        const SectionHeader('Your Memory Rooms', seeAll: '/rooms'),
         IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               for (final (i, room) in rooms.take(2).indexed) ...[
-                if (i > 0) const SizedBox(width: 8),
+                if (i > 0) const SizedBox(width: 12),
                 Expanded(child: _RoomCard(room)),
+                if (rooms.length == 1) const Expanded(child: SizedBox()),
               ],
             ],
           ),
@@ -43,15 +46,11 @@ class _RoomCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppCard(
       radius: 24,
+      onTap: () => context.push('/room/${room.id}'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Image.asset(
-            room.image,
-            height: 128,
-            fit: BoxFit.cover,
-            excludeFromSemantics: true,
-          ),
+          RoomImage(room.cover, height: 128),
           Padding(
             padding: const EdgeInsets.fromLTRB(14, 12, 10, 14),
             child: Row(
@@ -62,7 +61,7 @@ class _RoomCard extends StatelessWidget {
                     children: [
                       Text(room.name, style: AppText.heading(17)),
                       Text(
-                        '${room.memoryCount} memories',
+                        '${room.memories.length} memories',
                         style: AppText.body(
                           size: 14,
                           color: AppColors.softText,
@@ -78,7 +77,11 @@ class _RoomCard extends StatelessWidget {
                     height: 48,
                   ),
                   style: IconButton.styleFrom(backgroundColor: AppColors.mist),
-                  onPressed: () => showComingSoon(context, 'The session'),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => PrepareSessionScreen(roomId: room.id),
+                    ),
+                  ),
                   icon: const Icon(
                     Icons.play_arrow_rounded,
                     color: AppColors.forest,

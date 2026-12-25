@@ -39,6 +39,10 @@ dependencies:
   google_fonts: ^9.0.0
   lucide_icons_flutter: ^4.0.5
   flutter_animate: ^4.5.2
+  camera: ^0.12.2
+  image_picker: ^1.2.4
+  shared_preferences: ^2.5.6
+  path_provider: ^2.1.7
 
 # Newer versions add a native build step that this web preview does not need.
 dependency_overrides:

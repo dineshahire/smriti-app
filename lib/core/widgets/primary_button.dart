@@ -9,18 +9,20 @@ class PrimaryButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.icon,
+    this.color = AppColors.sage,
   });
 
   final String label;
   final VoidCallback onPressed;
   final IconData? icon;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
     return FilledButton(
       onPressed: onPressed,
       style: FilledButton.styleFrom(
-        backgroundColor: AppColors.sage,
+        backgroundColor: color,
         foregroundColor: AppColors.white,
         minimumSize: const Size.fromHeight(58),
         shape: const StadiumBorder(),

@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text.dart';
 import '../../../core/widgets/app_card.dart';
-import '../../../core/widgets/coming_soon.dart';
+import '../../../core/widgets/sheets.dart';
 
 class SupportCard extends StatelessWidget {
   const SupportCard({super.key});
@@ -37,7 +37,7 @@ class SupportCard extends StatelessWidget {
               tapTargetSize: MaterialTapTargetSize.padded,
               shape: const StadiumBorder(),
             ),
-            onPressed: () => showComingSoon(context, 'Caregiver tips'),
+            onPressed: () => showCareTips(context),
             child: Text(
               'Caregiver tips',
               style: AppText.body(

@@ -1,15 +1,16 @@
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text.dart';
 import '../../../core/widgets/app_card.dart';
-import '../../../core/widgets/coming_soon.dart';
+import '../../../core/widgets/sheets.dart';
 import '../../../data/models/home_data.dart';
 import 'section_header.dart';
 
 class FamilySection extends StatelessWidget {
-  const FamilySection({super.key, required this.memories});
+  const FamilySection({super.key, required this.memories, this.header = true});
+
+  final bool header;
 
   final List<FamilyMemory> memories;
 
@@ -18,7 +19,8 @@ class FamilySection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SectionHeader('From the family', seeAll: true),
+        if (header)
+          const SectionHeader('From the family', seeAll: '/family'),
         AppCard(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Column(
@@ -47,12 +49,15 @@ class _FamilyRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: Row(
         children: [
-          ClipOval(
-            child: Image.asset(
-              memory.avatar,
-              width: 40,
-              height: 40,
-              excludeFromSemantics: true,
+          CircleAvatar(
+            radius: 20,
+            backgroundColor: AppColors.mist,
+            child: Text(
+              memory.from.characters.first,
+              style: AppText.body(
+                weight: FontWeight.w600,
+                color: AppColors.forest,
+              ),
             ),
           ),
           const SizedBox(width: 12),
@@ -68,11 +73,7 @@ class _FamilyRow extends StatelessWidget {
                 Row(
                   children: [
                     Icon(
-                      switch (memory.kind) {
-                        MemoryKind.photo => LucideIcons.image,
-                        MemoryKind.song => LucideIcons.music,
-                        MemoryKind.voice => LucideIcons.mic,
-                      },
+                      memoryIcon(memory.kind),
                       size: 14,
                       color: AppColors.softText,
                     ),
@@ -94,7 +95,7 @@ class _FamilyRow extends StatelessWidget {
                   tapTargetSize: MaterialTapTargetSize.padded,
                   shape: const StadiumBorder(),
                 ),
-                onPressed: () => showComingSoon(context, 'Reviewing'),
+                onPressed: () => reviewFamily(context, memory),
                 child: Text(
                   'Review',
                   style: AppText.body(

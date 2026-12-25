@@ -1,12 +1,17 @@
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_text.dart';
-import 'coming_soon.dart';
+
 
 class BottomNav extends StatelessWidget {
-  const BottomNav({super.key});
+  const BottomNav({super.key, required this.current});
+
+  final int current;
+
+  static const _paths = ['/', '/rooms', '/family', '/settings'];
 
   static const _items = [
     (LucideIcons.house, 'Home'),
@@ -52,7 +57,8 @@ class BottomNav extends StatelessWidget {
                         child: _NavItem(
                           icon: icon,
                           label: label,
-                          selected: i == 0,
+                          selected: i == current,
+                          onTap: () => context.go(_paths[i]),
                         ),
                       ),
                   ],
@@ -62,7 +68,7 @@ class BottomNav extends StatelessWidget {
             const SizedBox(width: 9),
             Semantics(
               button: true,
-              label: 'Add',
+              label: 'Create a room',
               child: Container(
                 decoration: const BoxDecoration(
                   shape: BoxShape.circle,
@@ -73,7 +79,7 @@ class BottomNav extends StatelessWidget {
                   shape: const CircleBorder(),
                   child: InkWell(
                     customBorder: const CircleBorder(),
-                    onTap: () => showComingSoon(context, 'Adding'),
+                    onTap: () => context.push('/create-room'),
                     child: const SizedBox.square(
                       dimension: 66,
                       child: Icon(LucideIcons.plus, color: AppColors.white),
@@ -95,11 +101,13 @@ class _NavItem extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.selected,
+    required this.onTap,
   });
 
   final IconData icon;
   final String label;
   final bool selected;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -112,7 +120,7 @@ class _NavItem extends StatelessWidget {
         shape: const StadiumBorder(),
         child: InkWell(
           customBorder: const StadiumBorder(),
-          onTap: selected ? () {} : () => showComingSoon(context, label),
+          onTap: selected ? () {} : onTap,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [

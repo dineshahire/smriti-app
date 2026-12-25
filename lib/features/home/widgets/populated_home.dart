@@ -1,7 +1,7 @@
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../data/models/home_data.dart';
+import '../../../data/app_store.dart';
 import 'family_section.dart';
 import 'ideas_section.dart';
 import 'rooms_section.dart';
@@ -11,19 +11,18 @@ import 'visit_summary.dart';
 import 'week_card.dart';
 
 class PopulatedHome extends StatelessWidget {
-  const PopulatedHome({super.key, required this.data});
-
-  final HomeData data;
+  // ignore: prefer_const_constructors_in_immutables
+  PopulatedHome({super.key});
 
   @override
   Widget build(BuildContext context) {
     final sections = <Widget>[
-      const TodayVisitCard(),
-      const VisitSummary(),
-      RoomsSection(rooms: data.rooms),
-      const WeekCard(),
+      TodayVisitCard(),
+      VisitSummary(),
+      RoomsSection(rooms: store.rooms),
+      WeekCard(),
       const IdeasSection(),
-      FamilySection(memories: data.familyMemories),
+      if (store.inbox.isNotEmpty) FamilySection(memories: store.inbox),
       const SupportCard(),
     ];
     // Sections rise in one after another, unless reduced motion is on.

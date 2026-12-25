@@ -1,9 +1,10 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text.dart';
 import '../../../core/widgets/app_card.dart';
-import '../../../core/widgets/coming_soon.dart';
+import '../../../core/widgets/sheets.dart';
 import '../../../core/widgets/primary_button.dart';
 
 class EmptyHome extends StatelessWidget {
@@ -50,7 +51,7 @@ class EmptyHome extends StatelessWidget {
                     const SizedBox(height: 16),
                     PrimaryButton(
                       label: 'Continue',
-                      onPressed: () => showComingSoon(context, 'Create Room'),
+                      onPressed: () => context.push('/create-room'),
                     ),
                   ],
                 ),
@@ -125,7 +126,7 @@ class EmptyHome extends StatelessWidget {
               ),
               TextButton(
                 style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
-                onPressed: () => showComingSoon(context, 'Inviting family'),
+                onPressed: () => showMessage(context, 'Inviting family needs an account. Not in this demo.'),
                 child: Text(
                   'Invite a relative',
                   style: AppText.body(

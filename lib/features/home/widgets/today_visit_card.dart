@@ -4,27 +4,26 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_shadows.dart';
 import '../../../core/theme/app_text.dart';
 import '../../../core/widgets/app_card.dart';
-import '../../../core/widgets/coming_soon.dart';
+import '../../../core/widgets/room_image.dart';
 import '../../../core/widgets/primary_button.dart';
+import '../../../data/app_store.dart';
+import '../../session/prepare_session_screen.dart';
 
 /// The one thing to do today: a large photo with the visit on top of it.
 class TodayVisitCard extends StatelessWidget {
-  const TodayVisitCard({super.key});
+  // ignore: prefer_const_constructors_in_immutables
+  TodayVisitCard({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final room = store.rooms.first;
     return AppCard(
       radius: 30,
       shadows: AppShadows.raised,
       child: Stack(
         children: [
           Positioned.fill(
-            child: Image.asset(
-              'assets/images/kitchen_photo.png',
-              fit: BoxFit.cover,
-              filterQuality: FilterQuality.high,
-              semanticLabel: 'The old kitchen in Malad',
-            ),
+            child: RoomImage(room.cover, label: room.name),
           ),
           // Darkens the lower part so white text stays easy to read
           const Positioned.fill(
@@ -56,7 +55,7 @@ class TodayVisitCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 120),
                   Text(
-                    'Old Kitchen, Malad',
+                    room.name,
                     style: AppText.heading(26, color: AppColors.white),
                   ),
                   Text(
@@ -67,7 +66,11 @@ class TodayVisitCard extends StatelessWidget {
                   PrimaryButton(
                     label: 'Start session',
                     icon: Icons.play_arrow_rounded,
-                    onPressed: () => showComingSoon(context, 'The session'),
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => PrepareSessionScreen(roomId: room.id),
+                      ),
+                    ),
                   ),
                 ],
               ),

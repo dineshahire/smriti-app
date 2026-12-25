@@ -2,8 +2,9 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app/app.dart';
+import 'data/app_store.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Draw behind the Android system bars so the page reaches the screen edges
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
@@ -16,5 +17,6 @@ void main() {
       systemNavigationBarContrastEnforced: false,
     ),
   );
+  await store.load();
   runApp(const SmritiApp());
 }
